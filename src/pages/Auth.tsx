@@ -197,7 +197,7 @@ const Auth = () => {
     if (urlMatch) trimmed = urlMatch[1];
     // If still not a UUID, try last path/segment
     if (!/^[0-9a-fA-F-]{36}$/.test(trimmed)) {
-      const seg = trimmed.split(/[\/?=&#\s]+/).find(s => /^[0-9a-fA-F-]{36}$/.test(s));
+      const seg = trimmed.split(/[/?=&#\s]+/).find(s => /^[0-9a-fA-F-]{36}$/.test(s));
       if (seg) trimmed = seg;
     }
     if (!/^[0-9a-fA-F-]{36}$/.test(trimmed)) {
