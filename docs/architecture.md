@@ -46,7 +46,7 @@ The n8n workflow and AI provider configuration are external to this repository. 
 The checked-in Supabase configuration declares these functions:
 
 - `n8n-callback` — accepts automation results, validates the payload and verifies an organisation-specific HMAC signature before persisting results.
-- `classify-room-photos` — classifies report photos against room/item taxonomies through an OpenAI-compatible vision/chat-completions API. Configure `AI_API_KEY`; `AI_API_URL` and `AI_MODEL` are optional.
+- `classify-room-photos` — classifies report photos against room/item taxonomies through an OpenAI-compatible vision/chat-completions API. Configure `AI_API_KEY` and `AI_MODEL`; `AI_API_URL` is optional and defaults to the OpenAI chat-completions endpoint.
 - `geocode-address` — geocodes property addresses through Mapbox and uses a database cache.
 - `optimize-schedule`, `apply-schedule`, `discard-schedule` and `compute-route-matrix` — scheduling and route-operation endpoints.
 - `get-mapbox-token`, `generate-pdf`, `upload-template`, `create-invitation` and `process-ai-items` — supporting application functions.
@@ -60,7 +60,7 @@ Frontend configuration currently reads:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 
-Server-side integrations use Supabase Edge Function environment secrets. The photo classifier defaults to `https://api.openai.com/v1/chat/completions` and `gpt-6-luna`; configure `AI_API_KEY`, with optional `AI_API_URL` and `AI_MODEL` overrides. Other integrations may require `MAPBOX_PUBLIC_TOKEN` and `GOOGLE_ROUTES_API_KEY`. Keep service-role credentials, webhook signing secrets and provider tokens server-side. Never commit production values or customer data.
+Server-side integrations use Supabase Edge Function environment secrets. The photo classifier requires `AI_API_KEY` and `AI_MODEL`; `AI_API_URL` is optional and defaults to `https://api.openai.com/v1/chat/completions`. Choose a vision-capable model supported by the configured provider. Other integrations may require `MAPBOX_PUBLIC_TOKEN` and `GOOGLE_ROUTES_API_KEY`. Keep service-role credentials, webhook signing secrets and provider tokens server-side. Never commit production values or customer data.
 
 ## Security review reminders
 
