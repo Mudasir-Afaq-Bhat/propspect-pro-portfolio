@@ -44,11 +44,41 @@ serve(async (req) => {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const authClient = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: { user }, error: authError } = await authClient.auth.getUser();
+    if (authError || !user) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const body: GeocodeRequest = await req.json();
-    console.log('Geocode request:', body);
+    if (body.property_id) {
+      const { data: profile } = await authClient.from('profiles').select('org_id').eq('id', user.id).single();
+      if (!profile?.org_id) {
+        return new Response(JSON.stringify({ error: 'User organisation not found' }), {
+          status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      const { data: property } = await supabase.from('properties').select('id')
+        .eq('id', body.property_id).eq('org_id', profile.org_id).maybeSingle();
+      if (!property) {
+        return new Response(JSON.stringify({ error: 'Property not found or access denied' }), {
+          status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+    }
 
     let fullAddress: string;
 
@@ -69,8 +99,6 @@ serve(async (req) => {
     }
     const addressHash = hashAddress(fullAddress);
     
-    console.log('Full address:', fullAddress);
-    console.log('Address hash:', addressHash);
 
     // Check cache first
     const { data: cached, error: cacheError } = await supabase
@@ -87,7 +115,6 @@ serve(async (req) => {
     let result: GeocodeResult;
 
     if (cached) {
-      console.log('Cache hit for address:', fullAddress);
       result = {
         latitude: cached.latitude,
         longitude: cached.longitude,
@@ -95,7 +122,6 @@ serve(async (req) => {
         cached: true
       };
     } else {
-      console.log('Cache miss, calling Mapbox API');
       
       // Call Mapbox Geocoding API
       const encodedAddress = encodeURIComponent(fullAddress);
@@ -110,7 +136,6 @@ serve(async (req) => {
       }
 
       const mapboxData = await mapboxResponse.json();
-      console.log('Mapbox response features count:', mapboxData.features?.length);
 
       if (!mapboxData.features || mapboxData.features.length === 0) {
         throw new Error('Address not found');
@@ -120,7 +145,6 @@ serve(async (req) => {
       const [longitude, latitude] = feature.center;
       const normalizedAddress = feature.place_name;
 
-      console.log('Geocoded coordinates:', { latitude, longitude });
 
       // Store in cache
       const { error: insertError } = await supabase
@@ -151,7 +175,6 @@ serve(async (req) => {
 
     // If property_id is provided, update the property with coordinates
     if (body.property_id) {
-      console.log('Updating property with coordinates:', body.property_id);
       
       const { error: updateError } = await supabase
         .from('properties')
@@ -165,8 +188,7 @@ serve(async (req) => {
         console.error('Property update error:', updateError);
         // Don't throw - property update failure shouldn't break the response
       } else {
-        console.log('Property updated successfully');
-      }
+        }
     }
 
     return new Response(JSON.stringify(result), {
