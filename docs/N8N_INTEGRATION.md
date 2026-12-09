@@ -32,4 +32,4 @@ The callback endpoint has JWT verification disabled in `supabase/config.toml` be
 
 ## Related AI classification
 
-The separate `classify-room-photos` Edge Function matches uploaded report photos to the report room/item taxonomy using an OpenAI-compatible vision endpoint. Configure `AI_API_KEY` in Supabase Edge Function secrets. `AI_API_URL` is optional and defaults to the OpenAI chat-completions endpoint; `AI_MODEL` is optional and defaults to `gpt-6-luna`. This classifier is separate from the external n8n workflow described above.
+The separate `classify-room-photos` Edge Function matches uploaded report photos to the report room/item taxonomy using an OpenAI-compatible vision endpoint. Configure `AI_API_KEY` in Supabase Edge Function secrets. `AI_API_URL` is optional and defaults to the OpenAI chat-completions endpoint. Set `AI_MODEL` to a vision-capable model identifier supported by the configured provider; the function fails with a configuration error if it is missing. This avoids silently selecting an unverified model name. This classifier is separate from the external n8n workflow described above.
