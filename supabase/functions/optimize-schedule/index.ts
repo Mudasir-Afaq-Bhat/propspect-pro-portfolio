@@ -121,14 +121,14 @@ async function fetchRouteMatrix(
   transportMode: string,
   orgId: string,
   supabaseUrl: string,
-  supabaseKey: string
+  authorization: string
 ): Promise<{ elements: RouteMatrixElement[]; source: string }> {
   try {
     const response = await fetch(`${supabaseUrl}/functions/v1/compute-route-matrix`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${supabaseKey}`,
+        'Authorization': authorization,
       },
       body: JSON.stringify({
         origins,
@@ -177,22 +177,71 @@ serve(async (req) => {
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+    // Authenticate the caller before using the service-role client.
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const supabaseAuth = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: { user }, error: authError } = await supabaseAuth.auth.getUser();
+    if (authError || !user) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const { data: profile, error: profileError } = await supabaseAuth
+      .from('profiles').select('org_id').eq('id', user.id).single();
+    if (profileError || !profile?.org_id) {
+      return new Response(JSON.stringify({ error: 'User organisation not found' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const body: OptimizeRequest = await req.json();
-    console.log('Optimize request:', JSON.stringify(body, null, 2));
-
-    const { 
-      org_id, 
-      start_date, 
-      end_date, 
-      exclude_weekends, 
-      report_ids, 
-      clerk_ids, 
-      transport_mode = 'DRIVE',
-      constraints 
+    const {
+      org_id, start_date, end_date, exclude_weekends, report_ids, clerk_ids,
+      transport_mode = 'DRIVE', constraints,
     } = body;
+
+    if (!org_id || org_id !== profile.org_id) {
+      return new Response(JSON.stringify({ error: 'Forbidden: organisation mismatch' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    if (!Array.isArray(report_ids) || !report_ids.length ||
+        !Array.isArray(clerk_ids) || !clerk_ids.length ||
+        !constraints || !start_date || !end_date) {
+      return new Response(JSON.stringify({ error: 'Invalid scheduling request' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+    // Verify every requested report and clerk belongs to the caller's organisation.
+    const uniqueReportIds = [...new Set(report_ids)];
+    const uniqueClerkIds = [...new Set(clerk_ids)];
+    const [{ data: ownedReports, error: ownedReportsError }, { data: ownedClerks, error: ownedClerksError }] =
+      await Promise.all([
+        supabase.from('reports').select('id').eq('org_id', org_id).in('id', uniqueReportIds),
+        supabase.from('profiles').select('id').eq('org_id', org_id).in('id', uniqueClerkIds),
+      ]);
+    if (ownedReportsError || ownedClerksError) throw new Error('Unable to verify scheduling resources');
+    if ((ownedReports ?? []).length !== uniqueReportIds.length ||
+        (ownedClerks ?? []).length !== uniqueClerkIds.length) {
+      return new Response(JSON.stringify({ error: 'One or more reports or clerks do not belong to this organisation' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     // Fetch reports with their properties
     const { data: reportsData, error: reportError } = await supabase
@@ -212,6 +261,7 @@ serve(async (req) => {
           time_window_end
         )
       `)
+      .eq('org_id', org_id)
       .in('id', report_ids);
 
     if (reportError) throw reportError;
@@ -274,7 +324,7 @@ serve(async (req) => {
               mode,
               org_id,
               supabaseUrl,
-              supabaseServiceKey
+              authHeader
             );
             
             console.log(`Route matrix batch (${mode}): ${origins.length}x${destinations.length}, source: ${source}`);
