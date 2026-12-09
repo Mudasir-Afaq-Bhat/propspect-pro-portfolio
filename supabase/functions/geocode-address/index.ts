@@ -182,7 +182,8 @@ serve(async (req) => {
           latitude: result.latitude,
           longitude: result.longitude
         })
-        .eq('id', body.property_id);
+        .eq('id', body.property_id)
+        .eq('org_id', profile!.org_id);
 
       if (updateError) {
         console.error('Property update error:', updateError);
