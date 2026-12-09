@@ -79,12 +79,12 @@ serve(async (req) => {
     // 4. Use service role client for operations (after authorization check)
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
+    if (route_day_ids !== undefined && (!Array.isArray(route_day_ids) || route_day_ids.some(id => typeof id !== 'string'))) {
+      return new Response(JSON.stringify({ error: 'Invalid route day selection' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     if (route_day_ids && route_day_ids.length > 0) {
-      if (!Array.isArray(route_day_ids) || route_day_ids.some(id => typeof id !== 'string')) {
-        return new Response(JSON.stringify({ error: 'Invalid route day selection' }), {
-          status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
       const { data: ownedRouteDays, error: routeLookupError } = await supabase
         .from('route_days').select('id').eq('org_id', org_id)
         .eq('status', 'draft').in('id', route_day_ids);
@@ -111,7 +111,8 @@ serve(async (req) => {
       const { error: eventsError } = await supabase
         .from('schedule_events')
         .delete()
-        .in('route_day_id', route_day_ids)
+        .in('route_day_id', ownedRouteDayIds)
+        .eq('org_id', org_id)
         .eq('status', 'draft');
 
       if (eventsError) throw eventsError;
