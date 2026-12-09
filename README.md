@@ -1,6 +1,6 @@
 # PropSpect Pro
 
-![PropSpect Pro logo](src/assets/propspect-pro-logo.png)
+![PropSpect Pro logo](src/assets/propspect-pro-logo-dark.png)
 
 **AI-assisted property inventory and inspection management.**
 
