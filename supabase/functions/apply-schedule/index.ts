@@ -50,7 +50,6 @@ serve(async (req) => {
     console.log('User authenticated:', user.id);
 
     const body: ApplyRequest = await req.json();
-    console.log('Apply schedule request:', body);
 
     const { org_id, action, route_day_ids, event_ids } = body;
 
@@ -113,7 +112,8 @@ serve(async (req) => {
                 assigned_user_id: event.clerk_id,
                 workflow_state: 'assigned',
               })
-              .eq('id', event.report_id);
+              .eq('id', event.report_id)
+              .eq('org_id', org_id);
 
             if (reportError) {
               console.error(`Report update error for ${event.report_id}:`, reportError);
@@ -139,6 +139,7 @@ serve(async (req) => {
           .from('schedule_events')
           .update({ status: 'confirmed' })
           .in('id', event_ids)
+          .eq('org_id', org_id)
           .eq('status', 'draft')
           .select();
 
@@ -152,6 +153,7 @@ serve(async (req) => {
           .from('schedule_events')
           .update({ status: 'confirmed' })
           .in('route_day_id', route_day_ids)
+          .eq('org_id', org_id)
           .eq('status', 'draft')
           .select();
 
@@ -162,7 +164,9 @@ serve(async (req) => {
         const { error: routeError } = await supabase
           .from('route_days')
           .update({ status: 'confirmed' })
-          .in('id', route_day_ids);
+          .in('id', route_day_ids)
+          .eq('org_id', org_id)
+          .eq('status', 'draft');
 
         if (routeError) throw routeError;
       }
