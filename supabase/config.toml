@@ -1,0 +1,19 @@
+project_id = "propspect-pro"
+
+[functions.n8n-callback]
+verify_jwt = false
+
+[functions.geocode-address]
+verify_jwt = true
+
+[functions.optimize-schedule]
+verify_jwt = true
+
+[functions.apply-schedule]
+verify_jwt = true
+
+[functions.discard-schedule]
+verify_jwt = true
+
+[functions.compute-route-matrix]
+verify_jwt = true

@@ -1,0 +1,192 @@
+{
+  "messages": "Messages",
+  "app": {
+    "name": "Propspect Pro",
+    "tagline": "Professional Property Inspections, Simplified"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "pricing": "Pricing",
+    "dashboard": "Dashboard",
+    "properties": "Properties",
+    "reports": "Reports",
+    "templates": "Templates",
+    "settings": "Settings",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "aiUpload": "AI Upload",
+    "calendar": "Calendar",
+    "team": "Team",
+    "analytics": "Analytics",
+    "mySchedule": "My Schedule",
+    "help": "Help"
+  },
+  "sidebar": {
+    "main": "Main",
+    "workspace": "Workspace",
+    "management": "Management",
+    "inspector": "Inspector"
+  },
+  "hero": {
+    "title": "Professional Property Inspection Platform",
+    "subtitle": "Create detailed inventory reports with photos, signatures, and smart templates. From check-ins to snagging reports - all in one AI-powered platform.",
+    "cta": "Start Free Trial",
+    "secondary": "Watch Demo"
+  },
+  "cta": {
+    "title": "Ready to streamline your inspections?",
+    "subtitle": "Join property managers worldwide who trust Prospect Pro for their inspection needs",
+    "trial": "Free 14-day trial",
+    "noCard": "No credit card required"
+  },
+  "features": {
+    "title": "Everything You Need for Property Inspections",
+    "subtitle": "Built for property managers, inspectors, and landlords worldwide",
+    "reportBuilder": {
+      "title": "Smart Report Builder",
+      "description": "Create comprehensive reports with templates, clause libraries, and auto-complete suggestions"
+    },
+    "photoAnnotation": {
+      "title": "Photo Annotations",
+      "description": "Capture and annotate images on-site with arrows, highlights, and captions"
+    },
+    "multilingual": {
+      "title": "Multi-Language Support",
+      "description": "Full support for English, Greek, and Turkish with seamless switching"
+    },
+    "signatures": {
+      "title": "Digital Signatures",
+      "description": "E-signatures with complete audit trails and immutable PDFs"
+    },
+    "offline": {
+      "title": "Offline Mode",
+      "description": "Work anywhere - sync when you're back online"
+    },
+    "branding": {
+      "title": "Custom Branding",
+      "description": "Add your logo and colors to all reports and PDFs"
+    }
+  },
+  "auth": {
+    "signInTitle": "Welcome Back",
+    "signUpTitle": "Create Your Account",
+    "email": "Email Address",
+    "password": "Password",
+    "name": "Full Name",
+    "signInButton": "Sign In",
+    "signUpButton": "Create Account",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "signUpLink": "Sign up",
+    "signInLink": "Sign in",
+    "login": "Login",
+    "signup": "Sign Up",
+    "createAccount": "Create your account",
+    "welcomeBack": "Welcome back",
+    "haveAccount": "Already have an account?",
+    "needAccount": "Need an account?",
+    "backToHome": "Back to home"
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "stats": {
+      "properties": "Properties",
+      "reports": "Active Reports",
+      "completed": "Completed",
+      "scheduled": "Scheduled"
+    },
+    "recentActivity": "Recent Activity",
+    "upcomingInspections": "Upcoming Inspections",
+    "noActivity": "No recent activity"
+  },
+  "properties": {
+    "title": "Properties",
+    "addNew": "Add Property",
+    "search": "Search properties...",
+    "address": "Address",
+    "city": "City",
+    "type": "Property Type",
+    "client": "Client",
+    "reports": "Reports",
+    "actions": "Actions",
+    "edit": "Edit",
+    "view": "View",
+    "delete": "Delete",
+    "noProperties": "No properties yet"
+  },
+  "reports": {
+    "title": "Inspection Reports",
+    "subtitle": "Create and manage property inspection reports",
+    "newReport": "New Report",
+    "createNew": "Create New Report",
+    "createReport": "Create Report",
+    "selectProperty": "Select a property",
+    "selectTemplate": "Select a template",
+    "property": "Property",
+    "template": "Template",
+    "noProperties": "No properties available. Create one first.",
+    "noTemplates": "No templates available. Create one first.",
+    "searchPlaceholder": "Search by address or reference...",
+    "filterByState": "Filter by state",
+    "allStates": "All States",
+    "pending": "Pending",
+    "assigned": "Assigned",
+    "inProgress": "In Progress",
+    "inReview": "In Review",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "loading": "Loading reports...",
+    "noReports": "No reports yet",
+    "getStarted": "Get started by creating your first inspection report",
+    "state": "State",
+    "reference": "Reference",
+    "created": "Created",
+    "sectionPendingApproval": "Pending Approval",
+    "sectionAwaitingReview": "Awaiting Review",
+    "sectionCompleted": "Completed Reports",
+    "sectionOther": "Other Reports",
+    "submittedBy": "Submitted by",
+    "noItemsInSection": "No items"
+  },
+  "team": {
+    "title": "Team Management",
+    "subtitleEdit": "Manage your team members and their roles",
+    "subtitleView": "View your team members",
+    "inviteMember": "Invite Member",
+    "inviteTitle": "Invite Team Member",
+    "generateLink": "Generate Invitation Link",
+    "teamMembers": "Team Members",
+    "tenants": "Tenants",
+    "noMembers": "No team members yet. Click \"Invite Member\" to add someone.",
+    "noTenants": "No tenants yet. Invite tenants to give them access to view and sign their reports.",
+    "changeRole": "Change Role",
+    "changeRoleFor": "Change role for",
+    "newRole": "New Role",
+    "updateRole": "Update Role",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "notifications": "Notifications",
+    "organization": "Organization",
+    "account": "Account"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next"
+  }
+}

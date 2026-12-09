@@ -1,0 +1,1 @@
+ALTER TYPE report_type ADD VALUE 'technical_machinery';

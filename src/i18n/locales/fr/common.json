@@ -1,0 +1,119 @@
+{
+  "app": {
+    "name": "Propspect Pro",
+    "tagline": "Inspections Immobilières Professionnelles, Simplifiées"
+  },
+  "nav": {
+    "home": "Accueil",
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "dashboard": "Tableau de bord",
+    "properties": "Propriétés",
+    "reports": "Rapports",
+    "templates": "Modèles",
+    "settings": "Paramètres",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "signOut": "Se déconnecter"
+  },
+  "hero": {
+    "title": "Plateforme Professionnelle d'Inspection Immobilière",
+    "subtitle": "Créez des rapports d'inventaire détaillés avec photos, signatures et modèles intelligents. Des états des lieux aux rapports de réserves - tout sur une plateforme alimentée par l'IA.",
+    "cta": "Commencer l'Essai Gratuit",
+    "secondary": "Voir la Démo"
+  },
+  "cta": {
+    "title": "Prêt à rationaliser vos inspections ?",
+    "subtitle": "Rejoignez les gestionnaires immobiliers du monde entier qui font confiance à Prospect Pro pour leurs besoins d'inspection",
+    "trial": "Essai gratuit de 14 jours",
+    "noCard": "Aucune carte de crédit requise"
+  },
+  "features": {
+    "title": "Tout ce dont vous avez besoin pour les inspections immobilières",
+    "subtitle": "Conçu pour les gestionnaires immobiliers, inspecteurs et propriétaires du monde entier",
+    "reportBuilder": {
+      "title": "Générateur de Rapports Intelligent",
+      "description": "Créez des rapports complets avec des modèles, des bibliothèques de clauses et des suggestions d'auto-complétion"
+    },
+    "photoAnnotation": {
+      "title": "Annotations Photo",
+      "description": "Capturez et annotez des images sur site avec des flèches, surlignages et légendes"
+    },
+    "multilingual": {
+      "title": "Support Multilingue",
+      "description": "Support complet pour l'anglais, le grec et le turc avec changement transparent"
+    },
+    "signatures": {
+      "title": "Signatures Numériques",
+      "description": "Signatures électroniques avec pistes d'audit complètes et PDF immuables"
+    },
+    "offline": {
+      "title": "Mode Hors Ligne",
+      "description": "Travaillez n'importe où - synchronisez lorsque vous êtes de nouveau en ligne"
+    },
+    "branding": {
+      "title": "Image de Marque Personnalisée",
+      "description": "Ajoutez votre logo et vos couleurs à tous les rapports et PDF"
+    }
+  },
+  "auth": {
+    "signInTitle": "Bon Retour",
+    "signUpTitle": "Créez Votre Compte",
+    "email": "Adresse E-mail",
+    "password": "Mot de passe",
+    "name": "Nom Complet",
+    "signInButton": "Se Connecter",
+    "signUpButton": "Créer un Compte",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "hasAccount": "Vous avez déjà un compte ?",
+    "signUpLink": "S'inscrire",
+    "signInLink": "Se connecter",
+    "login": "Connexion",
+    "signup": "Inscription",
+    "createAccount": "Créez votre compte",
+    "welcomeBack": "Bon retour",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "needAccount": "Besoin d'un compte ?",
+    "backToHome": "Retour à l'accueil"
+  },
+  "dashboard": {
+    "welcome": "Bon retour",
+    "stats": {
+      "properties": "Propriétés",
+      "reports": "Rapports Actifs",
+      "completed": "Complétés",
+      "scheduled": "Programmés"
+    },
+    "recentActivity": "Activité Récente",
+    "upcomingInspections": "Inspections à Venir",
+    "noActivity": "Aucune activité récente"
+  },
+  "properties": {
+    "title": "Propriétés",
+    "addNew": "Ajouter une Propriété",
+    "search": "Rechercher des propriétés...",
+    "address": "Adresse",
+    "city": "Ville",
+    "type": "Type de Propriété",
+    "client": "Client",
+    "reports": "Rapports",
+    "actions": "Actions",
+    "edit": "Modifier",
+    "view": "Voir",
+    "delete": "Supprimer",
+    "noProperties": "Aucune propriété pour le moment"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "success": "Succès",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "next": "Suivant"
+  }
+}

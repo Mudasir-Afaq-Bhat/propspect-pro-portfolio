@@ -1,0 +1,119 @@
+{
+  "app": {
+    "name": "Propspect Pro",
+    "tagline": "Inspecciones de Propiedades Profesionales, Simplificadas"
+  },
+  "nav": {
+    "home": "Inicio",
+    "features": "Características",
+    "pricing": "Precios",
+    "dashboard": "Panel",
+    "properties": "Propiedades",
+    "reports": "Informes",
+    "templates": "Plantillas",
+    "settings": "Configuración",
+    "signIn": "Iniciar Sesión",
+    "signUp": "Registrarse",
+    "signOut": "Cerrar Sesión"
+  },
+  "hero": {
+    "title": "Plataforma Profesional de Inspección de Propiedades",
+    "subtitle": "Cree informes de inventario detallados con fotos, firmas y plantillas inteligentes. Desde check-ins hasta informes de defectos - todo en una plataforma impulsada por IA.",
+    "cta": "Comenzar Prueba Gratuita",
+    "secondary": "Ver Demo"
+  },
+  "cta": {
+    "title": "¿Listo para optimizar sus inspecciones?",
+    "subtitle": "Únase a los administradores de propiedades de todo el mundo que confían en Prospect Pro para sus necesidades de inspección",
+    "trial": "Prueba gratuita de 14 días",
+    "noCard": "No se requiere tarjeta de crédito"
+  },
+  "features": {
+    "title": "Todo lo que necesita para inspecciones de propiedades",
+    "subtitle": "Diseñado para administradores de propiedades, inspectores y propietarios en todo el mundo",
+    "reportBuilder": {
+      "title": "Generador de Informes Inteligente",
+      "description": "Cree informes completos con plantillas, bibliotecas de cláusulas y sugerencias de autocompletado"
+    },
+    "photoAnnotation": {
+      "title": "Anotaciones de Fotos",
+      "description": "Capture y anote imágenes en el lugar con flechas, resaltados y leyendas"
+    },
+    "multilingual": {
+      "title": "Soporte Multilingüe",
+      "description": "Soporte completo para inglés, griego y turco con cambio fluido"
+    },
+    "signatures": {
+      "title": "Firmas Digitales",
+      "description": "Firmas electrónicas con registros de auditoría completos y PDFs inmutables"
+    },
+    "offline": {
+      "title": "Modo Sin Conexión",
+      "description": "Trabaje en cualquier lugar - sincronice cuando vuelva a estar en línea"
+    },
+    "branding": {
+      "title": "Marca Personalizada",
+      "description": "Agregue su logotipo y colores a todos los informes y PDFs"
+    }
+  },
+  "auth": {
+    "signInTitle": "Bienvenido de Nuevo",
+    "signUpTitle": "Cree Su Cuenta",
+    "email": "Dirección de Correo Electrónico",
+    "password": "Contraseña",
+    "name": "Nombre Completo",
+    "signInButton": "Iniciar Sesión",
+    "signUpButton": "Crear Cuenta",
+    "forgotPassword": "¿Olvidó su contraseña?",
+    "noAccount": "¿No tiene una cuenta?",
+    "hasAccount": "¿Ya tiene una cuenta?",
+    "signUpLink": "Registrarse",
+    "signInLink": "Iniciar sesión",
+    "login": "Iniciar sesión",
+    "signup": "Registrarse",
+    "createAccount": "Cree su cuenta",
+    "welcomeBack": "Bienvenido de nuevo",
+    "haveAccount": "¿Ya tiene una cuenta?",
+    "needAccount": "¿Necesita una cuenta?",
+    "backToHome": "Volver al inicio"
+  },
+  "dashboard": {
+    "welcome": "Bienvenido de nuevo",
+    "stats": {
+      "properties": "Propiedades",
+      "reports": "Informes Activos",
+      "completed": "Completados",
+      "scheduled": "Programados"
+    },
+    "recentActivity": "Actividad Reciente",
+    "upcomingInspections": "Inspecciones Próximas",
+    "noActivity": "Sin actividad reciente"
+  },
+  "properties": {
+    "title": "Propiedades",
+    "addNew": "Agregar Propiedad",
+    "search": "Buscar propiedades...",
+    "address": "Dirección",
+    "city": "Ciudad",
+    "type": "Tipo de Propiedad",
+    "client": "Cliente",
+    "reports": "Informes",
+    "actions": "Acciones",
+    "edit": "Editar",
+    "view": "Ver",
+    "delete": "Eliminar",
+    "noProperties": "Aún no hay propiedades"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "success": "Éxito",
+    "confirm": "Confirmar",
+    "back": "Atrás",
+    "next": "Siguiente"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "app": {
+    "name": "Propspect Pro",
+    "tagline": "Professionelle Immobilieninspektionen, Vereinfacht"
+  },
+  "nav": {
+    "home": "Startseite",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "dashboard": "Übersicht",
+    "properties": "Immobilien",
+    "reports": "Berichte",
+    "templates": "Vorlagen",
+    "settings": "Einstellungen",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "signOut": "Abmelden",
+    "aiUpload": "KI-Upload",
+    "calendar": "Kalender",
+    "team": "Team",
+    "analytics": "Analysen",
+    "mySchedule": "Mein Zeitplan",
+    "help": "Hilfe"
+  },
+  "sidebar": {
+    "main": "Hauptmenü",
+    "workspace": "Arbeitsbereich",
+    "management": "Verwaltung",
+    "inspector": "Inspektor"
+  },
+  "hero": {
+    "title": "Professionelle Immobilieninspektionsplattform",
+    "subtitle": "Erstellen Sie detaillierte Inventarberichte mit Fotos, Unterschriften und intelligenten Vorlagen. Von Einzugsprüfungen bis hin zu Mängelberichten – alles auf einer KI-gestützten Plattform.",
+    "cta": "Kostenlose Testversion starten",
+    "secondary": "Demo ansehen"
+  },
+  "cta": {
+    "title": "Bereit, Ihre Inspektionen zu optimieren?",
+    "subtitle": "Schließen Sie sich Immobilienverwaltern weltweit an, die Prospect Pro für ihre Inspektionsbedürfnisse vertrauen",
+    "trial": "Kostenlose 14-Tage-Testversion",
+    "noCard": "Keine Kreditkarte erforderlich"
+  },
+  "features": {
+    "title": "Alles, was Sie für Immobilieninspektionen benötigen",
+    "subtitle": "Entwickelt für Immobilienverwalter, Inspektoren und Vermieter weltweit",
+    "reportBuilder": {
+      "title": "Intelligenter Berichtsgenerator",
+      "description": "Erstellen Sie umfassende Berichte mit Vorlagen, Klauselbibliotheken und Auto-Vervollständigungsvorschlägen"
+    },
+    "photoAnnotation": {
+      "title": "Foto-Anmerkungen",
+      "description": "Erfassen und kommentieren Sie Bilder vor Ort mit Pfeilen, Hervorhebungen und Bildunterschriften"
+    },
+    "multilingual": {
+      "title": "Mehrsprachige Unterstützung",
+      "description": "Vollständige Unterstützung für Englisch, Griechisch und Türkisch mit nahtlosem Wechsel"
+    },
+    "signatures": {
+      "title": "Digitale Unterschriften",
+      "description": "E-Signaturen mit vollständigen Prüfprotokollen und unveränderlichen PDFs"
+    },
+    "offline": {
+      "title": "Offline-Modus",
+      "description": "Arbeiten Sie überall – synchronisieren Sie, wenn Sie wieder online sind"
+    },
+    "branding": {
+      "title": "Individuelles Branding",
+      "description": "Fügen Sie Ihr Logo und Ihre Farben zu allen Berichten und PDFs hinzu"
+    }
+  },
+  "auth": {
+    "signInTitle": "Willkommen zurück",
+    "signUpTitle": "Erstellen Sie Ihr Konto",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "name": "Vollständiger Name",
+    "signInButton": "Anmelden",
+    "signUpButton": "Konto erstellen",
+    "forgotPassword": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "hasAccount": "Bereits ein Konto?",
+    "signUpLink": "Registrieren",
+    "signInLink": "Anmelden",
+    "login": "Anmelden",
+    "signup": "Registrieren",
+    "createAccount": "Erstellen Sie Ihr Konto",
+    "welcomeBack": "Willkommen zurück",
+    "haveAccount": "Bereits ein Konto?",
+    "needAccount": "Benötigen Sie ein Konto?",
+    "backToHome": "Zurück zur Startseite"
+  },
+  "dashboard": {
+    "welcome": "Willkommen zurück",
+    "stats": {
+      "properties": "Immobilien",
+      "reports": "Aktive Berichte",
+      "completed": "Abgeschlossen",
+      "scheduled": "Geplant"
+    },
+    "recentActivity": "Letzte Aktivitäten",
+    "upcomingInspections": "Bevorstehende Inspektionen",
+    "noActivity": "Keine aktuellen Aktivitäten"
+  },
+  "properties": {
+    "title": "Immobilien",
+    "addNew": "Immobilie hinzufügen",
+    "search": "Immobilien suchen…",
+    "address": "Adresse",
+    "city": "Stadt",
+    "type": "Immobilientyp",
+    "client": "Kunde",
+    "reports": "Berichte",
+    "actions": "Aktionen",
+    "edit": "Bearbeiten",
+    "view": "Ansehen",
+    "delete": "Löschen",
+    "noProperties": "Noch keine Immobilien"
+  },
+  "reports": {
+    "title": "Inspektionsberichte",
+    "subtitle": "Erstellen und verwalten Sie Immobilieninspektionsberichte",
+    "newReport": "Neuer Bericht",
+    "createNew": "Neuen Bericht erstellen",
+    "createReport": "Bericht erstellen",
+    "selectProperty": "Immobilie auswählen",
+    "selectTemplate": "Vorlage auswählen",
+    "property": "Immobilie",
+    "template": "Vorlage",
+    "noProperties": "Keine Immobilien verfügbar. Erstellen Sie zuerst eine.",
+    "noTemplates": "Keine Vorlagen verfügbar. Erstellen Sie zuerst eine.",
+    "searchPlaceholder": "Nach Adresse oder Referenz suchen…",
+    "filterByState": "Nach Status filtern",
+    "allStates": "Alle Status",
+    "pending": "Ausstehend",
+    "assigned": "Zugewiesen",
+    "inProgress": "In Bearbeitung",
+    "inReview": "In Überprüfung",
+    "completed": "Abgeschlossen",
+    "cancelled": "Storniert",
+    "loading": "Berichte werden geladen…",
+    "noReports": "Noch keine Berichte",
+    "getStarted": "Erstellen Sie Ihren ersten Inspektionsbericht",
+    "state": "Status",
+    "reference": "Referenz",
+    "created": "Erstellt"
+  },
+  "team": {
+    "title": "Teamverwaltung",
+    "subtitleEdit": "Verwalten Sie Ihre Teammitglieder und deren Rollen",
+    "subtitleView": "Ihre Teammitglieder anzeigen",
+    "inviteMember": "Mitglied einladen",
+    "inviteTitle": "Teammitglied einladen",
+    "generateLink": "Einladungslink generieren",
+    "teamMembers": "Teammitglieder",
+    "tenants": "Mieter",
+    "noMembers": "Noch keine Teammitglieder. Klicken Sie auf \"Mitglied einladen\".",
+    "noTenants": "Noch keine Mieter. Laden Sie Mieter ein, damit sie ihre Berichte einsehen und unterschreiben können.",
+    "changeRole": "Rolle ändern",
+    "changeRoleFor": "Rolle ändern für",
+    "newRole": "Neue Rolle",
+    "updateRole": "Rolle aktualisieren",
+    "name": "Name",
+    "email": "E-Mail",
+    "role": "Rolle"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "general": "Allgemein",
+    "notifications": "Benachrichtigungen",
+    "organization": "Organisation",
+    "account": "Konto"
+  },
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "loading": "Lädt…",
+    "error": "Ein Fehler ist aufgetreten",
+    "success": "Erfolg",
+    "confirm": "Bestätigen",
+    "back": "Zurück",
+    "next": "Weiter"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "app": {
+    "name": "Propspect Pro",
+    "tagline": "Profesyonel Mülk Denetimleri, Basitleştirilmiş"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "features": "Özellikler",
+    "pricing": "Fiyatlandırma",
+    "dashboard": "Kontrol Paneli",
+    "properties": "Mülkler",
+    "reports": "Raporlar",
+    "templates": "Şablonlar",
+    "settings": "Ayarlar",
+    "signIn": "Giriş Yap",
+    "signUp": "Kaydol",
+    "signOut": "Çıkış Yap"
+  },
+  "hero": {
+    "title": "Kıbrıs için Profesyonel Mülk Denetimleri",
+    "subtitle": "Fotoğraflar, imzalar ve akıllı şablonlarla ayrıntılı envanter raporları oluşturun. Giriş kontrollerinden eksiklik raporlarına kadar - hepsi tek bir platformda.",
+    "cta": "Ücretsiz Deneyin",
+    "secondary": "Demo İzle"
+  },
+  "cta": {
+    "title": "Denetimlerinizi kolaylaştırmaya hazır mısınız?",
+    "subtitle": "Denetim ihtiyaçları için Prospect Pro'ya güvenen dünya çapındaki mülk yöneticilerine katılın",
+    "trial": "Ücretsiz 14 günlük deneme",
+    "noCard": "Kredi kartı gerekmez"
+  },
+  "features": {
+    "title": "Mülk Denetimleri İçin İhtiyacınız Olan Her Şey",
+    "subtitle": "Kıbrıs'taki mülk yöneticileri, denetçiler ve ev sahipleri için tasarlandı",
+    "reportBuilder": {
+      "title": "Akıllı Rapor Oluşturucu",
+      "description": "Şablonlar, madde kütüphaneleri ve otomatik tamamlama önerileriyle kapsamlı raporlar oluşturun"
+    },
+    "photoAnnotation": {
+      "title": "Fotoğraf Açıklamaları",
+      "description": "Oklarla, vurgularla ve altyazılarla yerinde görüntüleri yakalayın ve açıklayın"
+    },
+    "multilingual": {
+      "title": "Çok Dilli Destek",
+      "description": "İngilizce, Yunanca ve Türkçe için kesintisiz geçişle tam destek"
+    },
+    "signatures": {
+      "title": "Dijital İmzalar",
+      "description": "Eksiksiz denetim izleri ve değiştirilemez PDF'lerle e-imzalar"
+    },
+    "offline": {
+      "title": "Çevrimdışı Mod",
+      "description": "Her yerde çalışın - çevrimiçi olduğunuzda senkronize edin"
+    },
+    "branding": {
+      "title": "Özel Markalama",
+      "description": "Tüm raporlara ve PDF'lere logonuzu ve renklerinizi ekleyin"
+    }
+  },
+  "auth": {
+    "signInTitle": "Tekrar Hoş Geldiniz",
+    "signUpTitle": "Hesap Oluştur",
+    "email": "E-posta Adresi",
+    "password": "Şifre",
+    "name": "Tam Ad",
+    "signInButton": "Giriş Yap",
+    "signUpButton": "Hesap Oluştur",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "noAccount": "Hesabınız yok mu?",
+    "hasAccount": "Zaten hesabınız var mı?",
+    "signUpLink": "Kaydol",
+    "signInLink": "Giriş yap",
+    "login": "Giriş",
+    "signup": "Kayıt",
+    "createAccount": "Hesabınızı oluşturun",
+    "welcomeBack": "Tekrar hoş geldiniz",
+    "haveAccount": "Zaten hesabınız var mı?",
+    "needAccount": "Hesaba mı ihtiyacınız var?",
+    "backToHome": "Ana sayfaya dön"
+  },
+  "dashboard": {
+    "welcome": "Tekrar hoş geldiniz",
+    "stats": {
+      "properties": "Mülkler",
+      "reports": "Aktif Raporlar",
+      "completed": "Tamamlanan",
+      "scheduled": "Planlanmış"
+    },
+    "recentActivity": "Son Aktivite",
+    "upcomingInspections": "Yaklaşan Denetimler",
+    "noActivity": "Son aktivite yok"
+  },
+  "properties": {
+    "title": "Mülkler",
+    "addNew": "Mülk Ekle",
+    "search": "Mülk ara...",
+    "address": "Adres",
+    "city": "Şehir",
+    "type": "Mülk Tipi",
+    "client": "Müşteri",
+    "reports": "Raporlar",
+    "actions": "İşlemler",
+    "edit": "Düzenle",
+    "view": "Görüntüle",
+    "delete": "Sil",
+    "noProperties": "Henüz mülk yok"
+  },
+  "common": {
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "loading": "Yükleniyor...",
+    "error": "Bir hata oluştu",
+    "success": "Başarılı",
+    "confirm": "Onayla",
+    "back": "Geri",
+    "next": "İleri"
+  }
+}

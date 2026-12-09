@@ -1,0 +1,119 @@
+{
+  "app": {
+    "name": "Propspect Pro",
+    "tagline": "Ispezioni Immobiliari Professionali, Semplificate"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Caratteristiche",
+    "pricing": "Prezzi",
+    "dashboard": "Dashboard",
+    "properties": "Proprietà",
+    "reports": "Rapporti",
+    "templates": "Modelli",
+    "settings": "Impostazioni",
+    "signIn": "Accedi",
+    "signUp": "Registrati",
+    "signOut": "Esci"
+  },
+  "hero": {
+    "title": "Piattaforma Professionale per Ispezioni Immobiliari",
+    "subtitle": "Crea rapporti di inventario dettagliati con foto, firme e modelli intelligenti. Dai check-in ai rapporti sulle difettosità - tutto su un'unica piattaforma alimentata dall'IA.",
+    "cta": "Inizia la Prova Gratuita",
+    "secondary": "Guarda la Demo"
+  },
+  "cta": {
+    "title": "Pronto a semplificare le tue ispezioni?",
+    "subtitle": "Unisciti ai gestori immobiliari di tutto il mondo che si fidano di Prospect Pro per le loro esigenze di ispezione",
+    "trial": "Prova gratuita di 14 giorni",
+    "noCard": "Nessuna carta di credito richiesta"
+  },
+  "features": {
+    "title": "Tutto ciò di cui hai bisogno per le ispezioni immobiliari",
+    "subtitle": "Progettato per gestori immobiliari, ispettori e proprietari in tutto il mondo",
+    "reportBuilder": {
+      "title": "Generatore di Rapporti Intelligente",
+      "description": "Crea rapporti completi con modelli, librerie di clausole e suggerimenti di completamento automatico"
+    },
+    "photoAnnotation": {
+      "title": "Annotazioni Foto",
+      "description": "Cattura e annota immagini sul posto con frecce, evidenziazioni e didascalie"
+    },
+    "multilingual": {
+      "title": "Supporto Multilingue",
+      "description": "Supporto completo per inglese, greco e turco con cambio fluido"
+    },
+    "signatures": {
+      "title": "Firme Digitali",
+      "description": "Firme elettroniche con tracce di audit complete e PDF immutabili"
+    },
+    "offline": {
+      "title": "Modalità Offline",
+      "description": "Lavora ovunque - sincronizza quando sei di nuovo online"
+    },
+    "branding": {
+      "title": "Branding Personalizzato",
+      "description": "Aggiungi il tuo logo e i tuoi colori a tutti i rapporti e PDF"
+    }
+  },
+  "auth": {
+    "signInTitle": "Bentornato",
+    "signUpTitle": "Crea il Tuo Account",
+    "email": "Indirizzo Email",
+    "password": "Password",
+    "name": "Nome Completo",
+    "signInButton": "Accedi",
+    "signUpButton": "Crea Account",
+    "forgotPassword": "Password dimenticata?",
+    "noAccount": "Non hai un account?",
+    "hasAccount": "Hai già un account?",
+    "signUpLink": "Registrati",
+    "signInLink": "Accedi",
+    "login": "Accedi",
+    "signup": "Registrati",
+    "createAccount": "Crea il tuo account",
+    "welcomeBack": "Bentornato",
+    "haveAccount": "Hai già un account?",
+    "needAccount": "Hai bisogno di un account?",
+    "backToHome": "Torna alla home"
+  },
+  "dashboard": {
+    "welcome": "Bentornato",
+    "stats": {
+      "properties": "Proprietà",
+      "reports": "Rapporti Attivi",
+      "completed": "Completati",
+      "scheduled": "Programmati"
+    },
+    "recentActivity": "Attività Recente",
+    "upcomingInspections": "Ispezioni in Programma",
+    "noActivity": "Nessuna attività recente"
+  },
+  "properties": {
+    "title": "Proprietà",
+    "addNew": "Aggiungi Proprietà",
+    "search": "Cerca proprietà...",
+    "address": "Indirizzo",
+    "city": "Città",
+    "type": "Tipo di Proprietà",
+    "client": "Cliente",
+    "reports": "Rapporti",
+    "actions": "Azioni",
+    "edit": "Modifica",
+    "view": "Visualizza",
+    "delete": "Elimina",
+    "noProperties": "Nessuna proprietà ancora"
+  },
+  "common": {
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "loading": "Caricamento...",
+    "error": "Si è verificato un errore",
+    "success": "Successo",
+    "confirm": "Conferma",
+    "back": "Indietro",
+    "next": "Avanti"
+  }
+}

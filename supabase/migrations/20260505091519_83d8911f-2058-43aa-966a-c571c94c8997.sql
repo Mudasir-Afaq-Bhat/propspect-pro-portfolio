@@ -1,0 +1,1 @@
+ALTER TYPE workflow_state ADD VALUE IF NOT EXISTS 'requested' BEFORE 'pending';
