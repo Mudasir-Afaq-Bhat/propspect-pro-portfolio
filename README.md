@@ -4,8 +4,6 @@
 
 [![Portfolio CI](https://github.com/Mudasir-Afaq-Bhat/propspect-pro-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mudasir-Afaq-Bhat/propspect-pro-portfolio/actions/workflows/ci.yml)
 
-
-
 PropSpect Pro is a property operations platform designed to help teams create, manage and share structured inspection reports. It brings property records, inspection workflows, media capture, scheduling and role-specific access into one application, with an AI-assisted media-processing workflow for turning uploaded inspection material into structured room and item data.
 
 > This repository contains the application code. Production credentials, customer records, private automation workflows and operational data are intentionally excluded.
@@ -110,6 +108,11 @@ cp .env.example .env
 ```
 
 Then populate the following values in `.env`:
+
+```bash
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
 
 Server-side integrations require secrets configured in the Supabase Edge Function environment. The room-photo classifier uses an OpenAI-compatible chat-completions endpoint configured with `AI_API_KEY`, optional `AI_API_URL` (defaults to the OpenAI endpoint), and required `AI_MODEL` (set it to a vision-capable model supported by the configured provider). Other functions may require `MAPBOX_PUBLIC_TOKEN` and `GOOGLE_ROUTES_API_KEY`. Supabase supplies its own project URL and service credentials to deployed functions. Do not put server-side secrets in frontend variables.
 
