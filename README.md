@@ -103,7 +103,7 @@ VITE_SUPABASE_URL=
 VITE_SUPABASE_PUBLISHABLE_KEY=
 ```
 
-Server-side integrations require secrets configured in the Supabase Edge Function environment. The room-photo classifier uses an OpenAI-compatible chat-completions endpoint configured with `AI_API_KEY`, optional `AI_API_URL` (defaults to the OpenAI endpoint), and optional `AI_MODEL` (defaults to `gpt-6-luna`). Other functions may require `MAPBOX_PUBLIC_TOKEN` and `GOOGLE_ROUTES_API_KEY`. Supabase supplies its own project URL and service credentials to deployed functions. Do not put server-side secrets in frontend variables.
+Server-side integrations require secrets configured in the Supabase Edge Function environment. The room-photo classifier uses an OpenAI-compatible chat-completions endpoint configured with `AI_API_KEY`, optional `AI_API_URL` (defaults to the OpenAI endpoint), and required `AI_MODEL` (set it to a vision-capable model supported by the configured provider). Other functions may require `MAPBOX_PUBLIC_TOKEN` and `GOOGLE_ROUTES_API_KEY`. Supabase supplies its own project URL and service credentials to deployed functions. Do not put server-side secrets in frontend variables.
 
 Start the development server:
 
