@@ -7,7 +7,7 @@ const corsHeaders = {
 };
 
 const AI_API_URL = Deno.env.get('AI_API_URL') ?? 'https://api.openai.com/v1/chat/completions';
-const MODEL = Deno.env.get('AI_MODEL') ?? 'gpt-6-luna';
+const MODEL = Deno.env.get('AI_MODEL');
 const CONFIDENCE_THRESHOLD = 0.6;
 const FORCE_ASSIGN_MIN_CONFIDENCE = 0.5;
 const IMAGES_PER_CALL = 6;
@@ -181,8 +181,10 @@ serve(async (req) => {
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
     const aiApiKey = Deno.env.get('AI_API_KEY');
-    if (!aiApiKey) {
-      return new Response(JSON.stringify({ error: 'AI_API_KEY not configured' }), {
+    if (!aiApiKey || !MODEL) {
+      return new Response(JSON.stringify({
+        error: !aiApiKey ? 'AI_API_KEY not configured' : 'AI_MODEL not configured',
+      }), {
         status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
