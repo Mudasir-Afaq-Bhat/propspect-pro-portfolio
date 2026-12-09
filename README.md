@@ -23,6 +23,18 @@ Property inspections generate large volumes of photos, notes and administrative 
 
 The AI workflow is intended to reduce manual report preparation. Product performance figures should be treated as operational targets or customer-specific outcomes, not universal guarantees.
 
+## Product screenshots
+
+The screenshots below show the main application experiences. They are included as a visual product tour; sample property names, addresses and operational figures should not be interpreted as live customer information.
+
+| Dashboard | Property management |
+| --- | --- |
+| ![PropSpect Pro dashboard](docs/screenshots/dashboard.jpg) | ![PropSpect Pro properties](docs/screenshots/properties.jpg) |
+
+| Inspection report | AI bulk upload |
+| --- | --- |
+| ![PropSpect Pro inspection report](docs/screenshots/inspection-report.jpg) | ![PropSpect Pro AI bulk upload](docs/screenshots/ai-bulk-upload.jpg) |
+
 ## At a glance
 
 | Property operations | Inspection intelligence | Team workflows |
