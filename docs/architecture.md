@@ -71,3 +71,8 @@ Server-side integrations use Supabase Edge Function environment secrets. The pho
 - Review CORS origins and function JWT configuration for each production endpoint.
 - Avoid logging signatures, access tokens, private webhook URLs or customer media.
 - Test tenant/customer access boundaries using separate test accounts before release.
+
+
+## Portfolio screenshots
+
+The repository README includes a small screenshot gallery sourced from the running application. The images are stored in `docs/screenshots/` and are presentation assets only; they are not application fixtures or test data. Before publishing, confirm that screenshots contain no real customer names, property addresses, personal information, access tokens or other confidential details. The current gallery uses redacted examples.
