@@ -48,7 +48,6 @@ serve(async (req) => {
     console.log('User authenticated:', user.id);
 
     const body: DiscardRequest = await req.json();
-    console.log('Discard schedule request:', body);
 
     const { org_id, route_day_ids } = body;
 
@@ -81,11 +80,27 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     if (route_day_ids && route_day_ids.length > 0) {
-      // Get report IDs from events before deleting
+      if (!Array.isArray(route_day_ids) || route_day_ids.some(id => typeof id !== 'string')) {
+        return new Response(JSON.stringify({ error: 'Invalid route day selection' }), {
+          status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      const { data: ownedRouteDays, error: routeLookupError } = await supabase
+        .from('route_days').select('id').eq('org_id', org_id)
+        .eq('status', 'draft').in('id', route_day_ids);
+      if (routeLookupError) throw routeLookupError;
+      const ownedRouteDayIds = (ownedRouteDays ?? []).map(day => day.id);
+      if (ownedRouteDayIds.length !== route_day_ids.length) {
+        return new Response(JSON.stringify({ error: 'One or more route days do not belong to this organisation' }), {
+          status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      // Get report IDs from this organisation's selected draft events before deleting
       const { data: events } = await supabase
         .from('schedule_events')
         .select('report_id')
-        .in('route_day_id', route_day_ids)
+        .in('route_day_id', ownedRouteDayIds)
+        .eq('org_id', org_id)
         .eq('status', 'draft');
 
       const reportIds = (events || [])
@@ -104,7 +119,8 @@ serve(async (req) => {
       const { error: routeError } = await supabase
         .from('route_days')
         .delete()
-        .in('id', route_day_ids)
+        .in('id', ownedRouteDayIds)
+        .eq('org_id', org_id)
         .eq('status', 'draft');
 
       if (routeError) throw routeError;
@@ -118,6 +134,7 @@ serve(async (req) => {
             assigned_user_id: null,
             workflow_state: 'pending',
           })
+          .eq('org_id', org_id)
           .in('id', reportIds);
 
         if (reportsError) {
