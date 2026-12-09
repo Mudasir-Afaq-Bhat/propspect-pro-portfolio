@@ -64,6 +64,7 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const body: GeocodeRequest = await req.json();
+    let propertyOrgId: string | null = null;
     if (body.property_id) {
       const { data: profile } = await authClient.from('profiles').select('org_id').eq('id', user.id).single();
       if (!profile?.org_id) {
@@ -71,6 +72,7 @@ serve(async (req) => {
           status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
       }
+      propertyOrgId = profile.org_id;
       const { data: property } = await supabase.from('properties').select('id')
         .eq('id', body.property_id).eq('org_id', profile.org_id).maybeSingle();
       if (!property) {
@@ -183,7 +185,7 @@ serve(async (req) => {
           longitude: result.longitude
         })
         .eq('id', body.property_id)
-        .eq('org_id', profile!.org_id);
+        .eq('org_id', propertyOrgId!);
 
       if (updateError) {
         console.error('Property update error:', updateError);
