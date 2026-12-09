@@ -10,6 +10,8 @@ PropSpect Pro is a property operations platform designed to help teams create, m
 
 > This repository contains the application code. Production credentials, customer records, private automation workflows and operational data are intentionally excluded.
 
+> **Proprietary project — all rights reserved.** This repository is provided for viewing and evaluation only. No licence or permission is granted to reuse, copy, modify, distribute, publish, or create derivative works from the project or its original materials without prior written permission from the rights holder. See [LICENSE](LICENSE). Third-party components remain subject to their own licences.
+
 ## Product overview
 
 Property inspections generate large volumes of photos, notes and administrative work. PropSpect Pro is designed to organise that work into a repeatable digital process:
