@@ -2,6 +2,10 @@
 
 **AI-assisted property inventory and inspection management.**
 
+[![Portfolio CI](https://github.com/Mudasir-Afaq-Bhat/propspect-pro-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mudasir-Afaq-Bhat/propspect-pro-portfolio/actions/workflows/ci.yml)
+
+
+
 PropSpect Pro is a property operations platform designed to help teams create, manage and share structured inspection reports. It brings property records, inspection workflows, media capture, scheduling and role-specific access into one application, with an AI-assisted media-processing workflow for turning uploaded inspection material into structured room and item data.
 
 > This repository contains the application code. Production credentials, customer records, private automation workflows and operational data are intentionally excluded.
@@ -63,6 +67,10 @@ flowchart LR
 | Mapping | Mapbox geocoding |
 | Internationalisation | i18next, react-i18next |
 
+## Repository quality checks
+
+GitHub Actions runs on pushes and pull requests targeting `main`. The workflow installs dependencies, creates the production bundle with `npm run build`, and runs ESLint with `npm run lint`. The workflow is a build-and-lint check; it does not connect to a live Supabase project or run end-to-end tests.
+
 ## Engineering notes
 
 ### AI media-processing flow
@@ -90,18 +98,18 @@ The Supabase functions directory contains server-side integrations, including th
 ### Setup
 
 ```bash
-# Replace with the URL of your public GitHub repository
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/Mudasir-Afaq-Bhat/propspect-pro-portfolio.git
+cd propspect-pro-portfolio
 npm install
 ```
 
-Create a local `.env` file with the environment variables required by your Supabase project. At minimum, the frontend expects:
+Copy the example environment file and add the public project values for your own Supabase project:
 
 ```bash
-VITE_SUPABASE_URL=
-VITE_SUPABASE_PUBLISHABLE_KEY=
+cp .env.example .env
 ```
+
+Then populate the following values in `.env`:
 
 Server-side integrations require secrets configured in the Supabase Edge Function environment. The room-photo classifier uses an OpenAI-compatible chat-completions endpoint configured with `AI_API_KEY`, optional `AI_API_URL` (defaults to the OpenAI endpoint), and required `AI_MODEL` (set it to a vision-capable model supported by the configured provider). Other functions may require `MAPBOX_PUBLIC_TOKEN` and `GOOGLE_ROUTES_API_KEY`. Supabase supplies its own project URL and service credentials to deployed functions. Do not put server-side secrets in frontend variables.
 
