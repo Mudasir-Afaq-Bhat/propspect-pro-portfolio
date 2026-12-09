@@ -1,5 +1,7 @@
 # PropSpect Pro
 
+![PropSpect Pro logo](src/assets/propspect-pro-logo.png)
+
 **AI-assisted property inventory and inspection management.**
 
 [![Portfolio CI](https://github.com/Mudasir-Afaq-Bhat/propspect-pro-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mudasir-Afaq-Bhat/propspect-pro-portfolio/actions/workflows/ci.yml)
@@ -21,6 +23,14 @@ Property inspections generate large volumes of photos, notes and administrative 
 
 The AI workflow is intended to reduce manual report preparation. Product performance figures should be treated as operational targets or customer-specific outcomes, not universal guarantees.
 
+## At a glance
+
+| Property operations | Inspection intelligence | Team workflows |
+| --- | --- | --- |
+| Property and portfolio records | Photo and audio intake | Staff scheduling |
+| Check-in / check-out reports | AI-assisted room and item extraction | Tenant and customer portals |
+| Report templates and exports | Signed automation callbacks | Team management and messaging |
+
 ## Core capabilities
 
 - **Property and report management** — property records, report lists, report details and photo comparison.
@@ -37,19 +47,46 @@ The AI workflow is intended to reduce manual report preparation. Product perform
 The application is a React single-page app. Supabase provides the application data and authentication integration, while Supabase Edge Functions handle selected server-side operations. AI media processing is orchestrated outside the frontend through n8n.
 
 ```mermaid
-flowchart LR
-    U[Staff / Inspector] --> FE[React + TypeScript application]
-    T[Tenant / Customer] --> FE
-    FE --> AUTH[Supabase Auth]
-    FE <--> DB[(Supabase database)]
-    FE --> MEDIA[Media upload and preparation]
-    MEDIA --> N8N[n8n automation workflow]
-    N8N --> AI[AI media analysis]
-    AI --> CALLBACK[Signed callback]
-    CALLBACK --> EDGE[Supabase Edge Function]
-    EDGE --> DB
-    FE --> EDGE
-    EDGE --> MAP[Mapbox geocoding]
+flowchart TB
+    subgraph USERS["Product experiences"]
+        direction LR
+        STAFF["Staff & inspectors"]
+        TENANTS["Tenants"]
+        CUSTOMERS["Customers"]
+    end
+
+    subgraph APP["PropSpect Pro · React + TypeScript"]
+        direction TB
+        UI["Web application"]
+        MEDIA["Inspection media intake"]
+        REPORTS["Properties · Reports · Scheduling"]
+    end
+
+    subgraph SUPABASE["Supabase platform"]
+        direction LR
+        AUTH["Authentication"]
+        DB[("Postgres database")]
+        EDGE["Edge Functions"]
+    end
+
+    subgraph AUTOMATION["External AI automation"]
+        direction LR
+        N8N["n8n workflow"]
+        AI["AI media analysis"]
+        SIGNED["HMAC-signed callback"]
+    end
+
+    STAFF --> UI
+    TENANTS --> UI
+    CUSTOMERS --> UI
+    UI --> AUTH
+    UI <--> DB
+    UI --> REPORTS
+    UI --> MEDIA
+    MEDIA --> N8N
+    N8N --> AI --> SIGNED --> EDGE
+    EDGE <--> DB
+    UI --> EDGE
 ```
 
 ### Stack visible in this repository
